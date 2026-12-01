@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Darshit &amp; Apeksha – Shaadi ka Nimantran</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500&family=Noto+Serif+Gujarati:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500&family=Noto+Serif+Gujarati:wght@600;700&family=Great+Vibes&family=Noto+Sans+Gujarati:wght@300;400;500&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Sans+Devanagari:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ╔═ CSS = DESIGN (rang, size, animation). Text/naam badalne ke liye CONFIG dekhein ═╗
    Rang badalne ke liye neeche :root mein --maroon, --gold, --bg waghera badlein. */
@@ -13,8 +13,8 @@
 :root{
   --bg:#fff8ee; --card:#ffffff; --ink:#3a1f1d; --muted:#7a5f58;
   --maroon:#8c1c2c; --gold:#c9972b; --rose:#e8a0a8; --line:#ecd9bd;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"Cormorant Garamond","Noto Serif Gujarati","Noto Serif Devanagari",Georgia,"Times New Roman",serif;
+  --sans:"Poppins","Noto Sans Gujarati","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
@@ -175,6 +175,14 @@ body.open .hero>:not(.petal){animation-play-state:running}
 .cue{margin-top:36px;color:var(--gold);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase}
 .cue span{display:block;font-size:1.6rem;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
+/* ━━━━ LANGUAGE SWITCHER: upar baayein kone ka bhasha button + Hindi/Gujarati ke liye font sudhaar ━━━━ */
+.lang{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:30;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.lang button{border:0;background:transparent;color:var(--ink);font:500 .76rem var(--sans);padding:7px 11px;border-radius:24px;cursor:pointer;line-height:1.2}
+.lang button.on{background:var(--maroon);color:#fff}
+html:not([lang="en"]) *{letter-spacing:normal !important}
+html:not([lang="en"]) .script{font-family:var(--serif);font-style:italic;font-weight:700}
+html:not([lang="en"]) .eyebrow{font-size:.85rem}
+html[lang="en"] .ev h3{font-family:var(--serif)}
 </style>
 </head>
 <body class="lock">
@@ -220,6 +228,10 @@ body.open .hero>:not(.petal){animation-play-state:running}
      THEME BUTTON (upar kone mein chaand/sooraj, dark-light mode)
      ══════════════════════════════════════════════════════════ -->
 <button class="theme" id="theme" aria-label="Theme badlein">🌙</button>
+<!-- LANGUAGE SWITCHER: upar baayein kone mein (ગુજરાતી / हिन्दी / English). Text badalne ke liye script mein T aur CONFIG dekhein -->
+<div class="lang" id="lang" role="group" aria-label="Language">
+  <button data-l="gu">ગુજરાતી</button><button data-l="hi">हिन्दी</button><button data-l="en">English</button>
+</div>
 
 <!-- ══════════════════════════════════════════════════════════
      1. ENVELOPE INTRO - sabse pehli window (muhar par tap karke khulti hai)
@@ -229,7 +241,7 @@ body.open .hero>:not(.petal){animation-play-state:running}
 <div id="intro">
   <div class="env" id="env">
     <!-- yahan: andar ka card jo upar uthta hai (naam + tareekh) -->
-    <div class="card"><p class="eyebrow">Saadar Amantran</p><h3 id="iNames"></h3><p id="iDate"></p></div>
+    <div class="card"><p class="eyebrow" data-t="ia">Saadar Amantran</p><h3 id="iNames"></h3><p id="iDate"></p></div>
     <!-- yahan: envelope ki jeb (neeche ka hissa) -->
     <div class="pocket"></div>
     <!-- yahan: upar ka khulne wala dhakkan -->
@@ -238,7 +250,7 @@ body.open .hero>:not(.petal){animation-play-state:running}
     <button class="seal" id="seal" aria-label="Nimantran kholein">A♥A</button>
   </div>
   <!-- yahan: neeche ka "Muhar par tap karke kholein" text -->
-  <p class="hint"><b>Aap sabhi ko nimantran hai</b>Muhar par tap karke kholein</p>
+  <p class="hint"><b data-t="ib">Aap sabhi ko nimantran hai</b><span data-t="ih">Muhar par tap karke kholein</span></p>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
@@ -249,7 +261,7 @@ body.open .hero>:not(.petal){animation-play-state:running}
   <!-- yahan: ॐ chinh -->
   <div class="om">ॐ</div>
   <!-- yahan: chhota upar ka text -->
-  <p class="eyebrow">Hum shaadi kar rahe hain</p>
+  <p class="eyebrow" data-t="h1k">Hum shaadi kar rahe hain</p>
   <!-- yahan: bada naam (CONFIG se) -->
   <h1 id="names">Aarav <span>&amp;</span> Ananya</h1>
   <!-- yahan: shaadi ki tareekh -->
@@ -257,7 +269,7 @@ body.open .hero>:not(.petal){animation-play-state:running}
   <!-- yahan: shehar ka naam -->
   <p id="cityText"></p>
   <!-- yahan: "Scroll karein" ka ishara -->
-  <div class="cue">Scroll karein<span>⌄</span></div>
+  <div class="cue"><b data-t="cue" style="font-weight:inherit">Scroll karein</b><span>⌄</span></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════════════
@@ -272,16 +284,16 @@ body.open .hero>:not(.petal){animation-play-state:running}
     <svg class="fl r" viewBox="0 0 150 150" aria-hidden="true"><use href="#flor"/></svg>
     <!-- yahan: upar Ganpati ka chhota emblem -->
     <div class="emb"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#ganesh"/></svg></div>
-    <p class="eyebrow">|| Shri Ganeshaya Namah ||</p>
+    <p class="eyebrow" data-t="gan">|| Shri Ganeshaya Namah ||</p>
     <!-- yahan: bada script heading "Mangal Parinay" -->
-    <h2 class="script">Mangal Parinay</h2>
-    <p class="lead">Dear loved ones,</p>
-    <p>With hearts full of joy, and by the blessings of Lord Ganesha and our elders, we are delighted to invite you to the wedding of our children.</p>
+    <h2 class="script" data-t="mp">Mangal Parinay</h2>
+    <p class="lead" data-t="lead">Dear loved ones,</p>
+    <p data-t="mp1">With hearts full of joy, and by the blessings of Lord Ganesha and our elders, we are delighted to invite you to the wedding of our children.</p>
     <!-- yahan: dulha-dulhan ke naam + tareekh wali line (JS bharta hai) -->
     <p id="aInv"></p>
-    <p>As they walk the seven sacred vows of the saptapadi, we humbly request you and your family to grace the occasion and bless the newlyweds.</p>
+    <p data-t="mp3">As they walk the seven sacred vows of the saptapadi, we humbly request you and your family to grace the occasion and bless the newlyweds.</p>
     <!-- yahan: "With love & regards" text -->
-    <p class="regards">With love &amp; regards</p>
+    <p class="regards" data-t="rg">With love &amp; regards</p>
     <!-- yahan: mata-pita ke naam (CONFIG -> regards) -->
     <div class="reg" id="aReg"></div>
     <!-- yahan: card ke neeche ki lal muhar -->
@@ -294,16 +306,16 @@ body.open .hero>:not(.petal){animation-play-state:running}
      Badalne ke liye: CONFIG -> invite, groomFull, groomFam, brideFull, brideFam
      ══════════════════════════════════════════════════════════ -->
 <section class="rv">
-  <p class="eyebrow">Saadar Nimantran</p>
-  <h2 class="ttl">Hamare Parivar Ki Khushi Mein Shamil Hon</h2><div class="divider"></div>
+  <p class="eyebrow" data-t="sn">Saadar Nimantran</p>
+  <h2 class="ttl" data-t="sn2">Hamare Parivar Ki Khushi Mein Shamil Hon</h2><div class="divider"></div>
   <!-- yahan: bada safed card -->
   <div class="inv">
     <!-- yahan: nimantran ka sandesh (CONFIG -> invite) -->
     <p id="invText"></p>
     <!-- yahan: Var (Groom) aur Vadhu (Bride) ke do cards -->
     <div class="fams">
-      <div class="fam"><p class="eyebrow">Var (Groom)</p><h3 id="gName"></h3><p id="gFam"></p></div>
-      <div class="fam"><p class="eyebrow">Vadhu (Bride)</p><h3 id="bName"></h3><p id="bFam"></p></div>
+      <div class="fam"><p class="eyebrow" data-t="var">Var (Groom)</p><h3 id="gName"></h3><p id="gFam"></p></div>
+      <div class="fam"><p class="eyebrow" data-t="vad">Vadhu (Bride)</p><h3 id="bName"></h3><p id="bFam"></p></div>
     </div>
   </div>
 </section>
@@ -313,8 +325,8 @@ body.open .hero>:not(.petal){animation-play-state:running}
      Tareekh CONFIG -> date se aati hai
      ══════════════════════════════════════════════════════════ -->
 <section class="rv">
-  <p class="eyebrow">Ginti shuru</p>
-  <h2>Bas kuch hi din baaki</h2><div class="divider"></div>
+  <p class="eyebrow" data-t="cd1">Ginti shuru</p>
+  <h2 data-t="cd2">Bas kuch hi din baaki</h2><div class="divider"></div>
   <!-- yahan: timer ke dabbe (JS bharta hai) -->
   <div class="count" id="count"></div>
 </section>
@@ -324,8 +336,8 @@ body.open .hero>:not(.petal){animation-play-state:running}
      Badalne ke liye: CONFIG -> story
      ══════════════════════════════════════════════════════════ -->
 <section class="rv">
-  <p class="eyebrow">Hamari kahani</p>
-  <h2>Pehli mulaqat se saat pheron tak</h2><div class="divider"></div>
+  <p class="eyebrow" data-t="st1">Hamari kahani</p>
+  <h2 data-t="st2">Pehli mulaqat se saat pheron tak</h2><div class="divider"></div>
   <!-- yahan: kahani ka text (CONFIG -> story) -->
   <p class="story" id="story"></p>
 </section>
@@ -335,8 +347,8 @@ body.open .hero>:not(.petal){animation-play-state:running}
      Badalne ke liye: CONFIG -> events
      ══════════════════════════════════════════════════════════ -->
 <section class="rv">
-  <p class="eyebrow">Mangal Prasang</p>
-  <h2 class="ttl">Shubh Karyakram</h2><div class="divider"></div>
+  <p class="eyebrow" data-t="ev1">Mangal Prasang</p>
+  <h2 class="ttl" data-t="ev2">Shubh Karyakram</h2><div class="divider"></div>
   <!-- yahan: 6 event cards (JS bharta hai, CONFIG -> events) -->
   <div class="timeline" id="events"></div>
 </section>
@@ -346,11 +358,11 @@ body.open .hero>:not(.petal){animation-play-state:running}
      Har <div class="ph"> mein style="background:url('photo1.jpg') center/cover" jodein
      ══════════════════════════════════════════════════════════ -->
 <section class="rv">
-  <p class="eyebrow">Yaadein</p>
-  <h2>Gallery</h2><div class="divider"></div>
+  <p class="eyebrow" data-t="g1">Yaadein</p>
+  <h2 data-t="g2">Gallery</h2><div class="divider"></div>
   <!-- yahan: 4 photo boxes. Har "ph" mein photo ka background lagayein -->
   <div class="gallery">
-    <div class="ph">Pehli Mulaqat</div><div class="ph">Proposal</div><div class="ph">Engagement</div><div class="ph">Hamesha Saath</div>
+    <div class="ph" data-t="gp1">Pehli Mulaqat</div><div class="ph" data-t="gp2">Proposal</div><div class="ph" data-t="gp3">Engagement</div><div class="ph" data-t="gp4">Hamesha Saath</div>
   </div>
 </section>
 
@@ -359,15 +371,15 @@ body.open .hero>:not(.petal){animation-play-state:running}
      Badalne ke liye: CONFIG -> venueName, venueAddr, mapQuery
      ══════════════════════════════════════════════════════════ -->
 <section class="rv">
-  <p class="eyebrow">Sthaan</p>
-  <h2>Venue</h2><div class="divider"></div>
+  <p class="eyebrow" data-t="v1">Sthaan</p>
+  <h2 data-t="v2">Venue</h2><div class="divider"></div>
   <!-- yahan: venue ka card -->
   <div class="venue">
     <!-- yahan: venue ka naam -->
     <h3 id="venueName"></h3>
     <p id="venueAddr"></p>
     <!-- yahan: Google Maps button -->
-    <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">Google Maps pe dekhein 📍</a>
+    <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener" data-t="vm">Google Maps pe dekhein 📍</a>
   </div>
 </section>
 
@@ -379,13 +391,13 @@ body.open .hero>:not(.petal){animation-play-state:running}
   <!-- yahan: Ganpati Bapa ka halka background drawing -->
   <svg class="wm" viewBox="0 0 200 240" aria-hidden="true"><use href="#ganesh"/></svg>
   <div class="fp-in">
-    <p class="eyebrow">With love &amp; blessings</p>
-    <h2 class="bigttl">Our Family</h2>
+    <p class="eyebrow" data-t="f1">With love &amp; blessings</p>
+    <h2 class="bigttl" data-t="f2">Our Family</h2>
     <!-- yahan: "Under the loving shade of" (Dada-Dadi) block -->
-    <div class="shade"><p class="eyebrow">Under the loving shade of</p><div id="elders"></div></div>
+    <div class="shade"><p class="eyebrow" data-t="f3">Under the loving shade of</p><div id="elders"></div></div>
     <!-- yahan: 4 arch cards (Nimantrak, Foiba, Mosal Paksh, Bhanej Paksh) -->
     <div class="arches" id="arches"></div>
-    <p class="eyebrow" style="margin-top:48px">The Young Brigade</p>
+    <p class="eyebrow" style="margin-top:48px" data-t="f4">The Young Brigade</p>
     <!-- yahan: Young Brigade (bachchon ke naam) -->
     <div class="chips" id="chips"></div>
   </div>
@@ -396,15 +408,15 @@ body.open .hero>:not(.petal){animation-play-state:running}
      Photo: CONFIG -> familyPhoto
      ══════════════════════════════════════════════════════════ -->
 <section class="rv thanks" id="dhanyavaad">
-  <p class="eyebrow">Dil se</p>
-  <h2 class="script">Dhanyavaad</h2>
+  <p class="eyebrow" data-t="t1">Dil se</p>
+  <h2 class="script" data-t="t2">Dhanyavaad</h2>
   <!-- yahan: family photo ka mehraab frame (photo: CONFIG -> familyPhoto) -->
   <div class="pic"><div id="picBox">
     <svg class="fph" viewBox="0 0 200 150" aria-hidden="true"><g fill="currentColor" opacity=".55"><circle cx="60" cy="48" r="13"/><path d="M38 112 q0 -42 22 -42 q22 0 22 42z"/><circle cx="100" cy="42" r="14"/><path d="M76 114 q0 -46 24 -46 q24 0 24 46z"/><circle cx="140" cy="48" r="13"/><path d="M118 112 q0 -42 22 -42 q22 0 22 42z"/><circle cx="32" cy="96" r="8"/><path d="M20 124 q0 -22 12 -22 q12 0 12 22z"/><circle cx="168" cy="96" r="8"/><path d="M156 124 q0 -22 12 -22 q12 0 12 22z"/></g></svg>
-    Hamara Parivar
+    <span data-t="t3">Hamara Parivar</span>
   </div></div>
   <!-- yahan: aabhaar ka sandesh -->
-  <p class="tmsg">Aapke pyaar, aashirwad aur upasthiti se hamari khushiyan doguni ho gayi. Is naye safar ki shuruaat mein hamare saath rehne ke liye hum aapke dil se aabhari hain.</p>
+  <p class="tmsg" data-t="t4">Aapke pyaar, aashirwad aur upasthiti se hamari khushiyan doguni ho gayi. Is naye safar ki shuruaat mein hamare saath rehne ke liye hum aapke dil se aabhari hain.</p>
   <!-- yahan: "Darshit ♥ Apeksha" -->
   <div class="sig" id="tSig"></div>
   <!-- yahan: "Parivar ki taraf se" line -->
@@ -418,97 +430,179 @@ body.open .hero>:not(.petal){animation-play-state:running}
 
 <script>
 /* ╔══════════════════════════════════════════════════════╗
-   ║  JAVASCRIPT: sabse pehle CONFIG (aapki saari details) ║
+   ║  JAVASCRIPT: bhasha (language) + CONFIG (details)     ║
+   ║  Har text 3 bhasha mein hai: [English, Hindi, Gujarati]║
    ╚══════════════════════════════════════════════════════╝ */
-/* ====== ✏️ YAHAN APNI DETAILS BADLEIN ====== */
+var LANGS=["en","hi","gu"], LOC=["en-IN","hi-IN","gu-IN"], li=2;
+function c(x){return Array.isArray(x)?x[li]:x}
+var $=function(i){return document.getElementById(i)};
+
+/* ── NAAM jo kai jagah aate hain: [English, Hindi, Gujarati] ── */
+var P1=["Smt. Vilashben &amp; Shri Rasikbhai Dobariya","श्रीमती विलासबेन एवं श्री रसिकभाई डोबरिया","શ્રીમતી વિલાસબેન અને શ્રી રસિકભાઈ ડોબરિયા"];
+var P2=["Smt. Sharmilaben &amp; Shri Manshukhbhai Savaliya","श्रीमती शर्मिलाबेन एवं श्री मनसुखभाई सवालिया","શ્રીમતી શર્મિલાબેન અને શ્રી મનસુખભાઈ સવાલિયા"];
+var PL1=["Galath, Junagadh","गलथ, जूनागढ़","ગલથ, જૂનાગઢ"], PL2=["Navaniya, Junagadh","नवानिया, जूनागढ़","નવાણિયા, જૂનાગઢ"];
+var NP=["Name here","नाम यहाँ लिखें","નામ અહીં લખો"];
+
+/* ╔═ CONFIG: aapki saari details (har text = [English, Hindi, Gujarati]) ═╗ */
 var CONFIG = {
+  defaultLang: "gu",   // pehli baar kaunsi bhasha khule: "gu", "hi" ya "en"
   // ── NAAM, TAREEKH, SHEHAR  (Envelope, Hero, Countdown, Mangal Parinay) ──
-  bride: "Apeksha", groom: "Darshit",
+  groom: ["Darshit","दर्शित","દર્શિત"], bride: ["Apeksha","अपेक्षा","અપેક્ષા"],
   date: "2027-02-14T12:15:00",
-  city: "Surat, Gujarat",
+  city: ["Surat, Gujarat","सूरत, गुजरात","સુરત, ગુજરાત"],
   // ── VENUE / LOCATION  (Section 9: Venue) ──
-  venueName: "Grand Courtyard Banquet",
-  venueAddr: "Dumas Road, Surat, Gujarat",
+  venueName: ["Grand Courtyard Banquet","ग्रैंड कोर्टयार्ड बैंक्वेट","ગ્રાન્ડ કોર્ટયાર્ડ બેન્ક્વેટ"],
+  venueAddr: ["Dumas Road, Surat, Gujarat","डुमस रोड, सूरत, गुजरात","ડુમસ રોડ, સુરત, ગુજરાત"],
   mapQuery: "Grand Courtyard Banquet, Dumas Road, Surat",
   // ── SAADAR NIMANTRAN  (Section 4: Var & Vadhu) ──
-  invite: "Ishwar ki krupa aur badon ke aashirwad se hamare parivar mein shubh vivah ka mangal prasang aaya hai. Aap sabhi ko parivar sahit padhar kar nav-dampati ko aashirwad dene ka saadar nimantran hai.",
-  groomFull: "Chi. Darshit Dobariya",
-  groomFam: "S/o Smt. Vilashben &amp; Shri Rasikbhai Dobariya<br>(Galath, Junagadh)",
-  brideFull: "Chi. Sau. Ka. Apeksha Savaliya",
-  brideFam: "D/o Smt. Sharmilaben &amp; Shri Manshukhbhai Savaliya<br>(Navaniya, Junagadh)",
+  invite: ["By the grace of God and the blessings of elders, a joyous wedding celebration has come to our family. We warmly invite you all, with your family, to bless the newlyweds.",
+    "ईश्वर की कृपा और बड़ों के आशीर्वाद से हमारे परिवार में शुभ विवाह का मंगल प्रसंग आया है। आप सभी को सपरिवार पधारकर नवदंपति को आशीर्वाद देने का सादर निमंत्रण है।",
+    "ઈશ્વરની કૃપા અને વડીલોના આશીર્વાદથી અમારા પરિવારમાં શુભ લગ્નનો મંગલ પ્રસંગ આવ્યો છે. આપ સૌને સપરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા સાદર નિમંત્રણ છે."],
+  groomFull: ["Chi. Darshit Dobariya","चि. दर्शित डोबरिया","ચિ. દર્શિત ડોબરિયા"],
+  groomFam: ["S/o Smt. Vilashben &amp; Shri Rasikbhai Dobariya<br>(Galath, Junagadh)","सुपुत्र श्रीमती विलासबेन एवं श्री रसिकभाई डोबरिया<br>(गलथ, जूनागढ़)","સુપુત્ર શ્રીમતી વિલાસબેન અને શ્રી રસિકભાઈ ડોબરિયા<br>(ગલથ, જૂનાગઢ)"],
+  brideFull: ["Chi. Sau. Ka. Apeksha Savaliya","चि. सौ. का. अपेक्षा सवालिया","ચિ. સૌ. કા. અપેક્ષા સવાલિયા"],
+  brideFam: ["D/o Smt. Sharmilaben &amp; Shri Manshukhbhai Savaliya<br>(Navaniya, Junagadh)","सुपुत्री श्रीमती शर्मिलाबेन एवं श्री मनसुखभाई सवालिया<br>(नवानिया, जूनागढ़)","સુપુત્રી શ્રીમતી શર્મિલાબેન અને શ્રી મનસુખભાઈ સવાલિયા<br>(નવાણિયા, જૂનાગઢ)"],
   // ── MANGAL PARINAY card ke neeche ke mata-pita ke naam (Section 3) ──
-  regards: ["Smt. Vilashben &amp; Shri Rasikbhai Dobariya", "Smt. Sharmilaben &amp; Shri Manshukhbhai Savaliya"],
+  regards: [P1, P2],
   // ── FAMILY PHOTO + Thank you  (Section 11)  [photo ka naam likhein, jaise "family.jpg"] ──
   familyPhoto: "",
-  thanksFrom: "Dobariya &amp; Savaliya Parivar ki taraf se",
+  thanksFrom: ["With love from the Dobariya &amp; Savaliya families","डोबरिया एवं सवालिया परिवार की ओर से","ડોબરિયા અને સવાલિયા પરિવાર તરફથી"],
   // ── OUR FAMILY page  (Section 10: Dada-Dadi, cards, bachche) ──
   family: {
-    elders: ["Dada ji ka naam yahan likhein", "Dadi ji ka naam yahan likhein"],
+    elders: [["Dada ji's name here","दादाजी का नाम यहाँ लिखें","દાદાજીનું નામ અહીં લખો"],["Dadi ji's name here","दादीजी का नाम यहाँ लिखें","દાદીજીનું નામ અહીં લખો"]],
     cards: [
-      {t:"Nimantrak", s:"Your Hosts", n:[["Smt. Vilashben &amp; Shri Rasikbhai Dobariya","Galath, Junagadh"],["Smt. Sharmilaben &amp; Shri Manshukhbhai Savaliya","Navaniya, Junagadh"]]},
-      {t:"Foiba", s:"Our Dear Aunts", n:[["Naam yahan likhein",""]]},
-      {t:"Mosal Paksh", s:"Maternal Family", n:[["Naam yahan likhein",""]]},
-      {t:"Bhanej Paksh", s:"Our Nephews &amp; Niece", n:[["Naam yahan likhein",""]]}
+      {t:["Nimantrak","निमंत्रक","નિમંત્રક"], s:["Your Hosts","आपके मेज़बान","આપના યજમાન"], n:[[P1,PL1],[P2,PL2]]},
+      {t:["Foiba","फुआ (बुआ)","ફોઈબા"], s:["Our Dear Aunts","हमारी प्रिय बुआएँ","અમારા વહાલા ફોઈબા"], n:[[NP,""]]},
+      {t:["Mosal Paksh","ननिहाल पक्ष","મોસાળ પક્ષ"], s:["Maternal Family","मातृ पक्ष","માતૃ પક્ષ"], n:[[NP,""]]},
+      {t:["Bhanej Paksh","भांजा पक्ष","ભાણેજ પક્ષ"], s:["Our Nephews &amp; Niece","हमारे भांजे-भांजी","અમારા ભાણેજો"], n:[[NP,""]]}
     ],
-    kids: ["Naam 1","Naam 2","Naam 3"]
+    kids: [["Name 1","नाम 1","નામ 1"],["Name 2","नाम 2","નામ 2"],["Name 3","नाम 3","નામ 3"]]
   },
   // ── HAMARI KAHANI  (Section 6) ──
-  story: "Ek chhoti si mulaqat, ek lambi baatcheet aur phir ek ehsaas ki hum ek-dusre ke bina adhoore hain. Ab hum apne naye safar ki shuruaat karne ja rahe hain, aur is khushi mein aapka saath chahiye.",
-  // ── EVENTS  (Section 7: Shubh Karyakram) ──
+  story: ["A small meeting, a long conversation, and then the feeling that we are incomplete without each other. Now we begin a new journey, and we need your blessings in this joy.",
+    "एक छोटी-सी मुलाकात, एक लंबी बातचीत और फिर यह एहसास कि हम एक-दूसरे के बिना अधूरे हैं। अब हम अपने नए सफर की शुरुआत करने जा रहे हैं, और इस खुशी में हमें आपका साथ चाहिए।",
+    "એક નાનકડી મુલાકાત, લાંબી વાતચીત અને પછી એ અહેસાસ કે અમે એકબીજા વિના અધૂરા છીએ. હવે અમે અમારી નવી સફરની શરૂઆત કરવા જઈ રહ્યા છીએ, અને આ ખુશીમાં અમને આપનો સાથ જોઈએ છે."],
+  // ── EVENTS  (Section 7: Shubh Karyakram)  d=din number, p=0 subah/1 dopahar/2 shaam, v=venue code (neeche VEN) ──
   events: [
-    {tag:"Day 1 • Evening", n:"સાંજના ગીત", date:"13 February 2027 (Saturday)", time:"09:00 AM onwards", venue:"Patel Residence, Adajan, Surat"},
-    {tag:"Day 2 • Morning", n:"મંડપ મુહૂર્ત", date:"13 February 2027 (Saturday)", time:"09:00 AM onwards", venue:"Patel Residence, Adajan, Surat"},
-    {tag:"Day 2 • Afternoon", n:"ભોજન સમારંભ", date:"13 February 2027 (Saturday)", time:"09:00 AM onwards", venue:"Patel Residence, Adajan, Surat"},
-    {tag:"Day 2 • Evening", n:"રાસ ગરબા", date:"13 February 2027 (Saturday)", time:"07:30 PM onwards", venue:"Royal Emerald Party Plot, Vesu, Surat"},
-    {tag:"Day 3 • Morning", n:"જાન પ્રસ્થાન", date:"14 February 2027 (Sunday)", time:"10:30 AM (Hast Melap: 12:15 PM)", venue:"Grand Courtyard Banquet, Dumas Road, Surat"},
-    {tag:"Day 3 • Afternoon", n:"હસ્ત મેળાપ", date:"14 February 2027 (Sunday)", time:"12:30 PM onwards", venue:"Grand Courtyard Banquet, Dumas Road, Surat"}
+    {d:1,p:2,n:["Evening Songs","सांझ के गीत","સાંજના ગીત"],date:"2027-02-13",time:T_AM9(),v:"pr"},
+    {d:2,p:0,n:["Mandap Muhurat","मंडप मुहूर्त","મંડપ મુહૂર્ત"],date:"2027-02-13",time:T_AM9(),v:"pr"},
+    {d:2,p:1,n:["Bhojan Samarambh (Feast)","भोजन समारंभ","ભોજન સમારંભ"],date:"2027-02-13",time:T_AM9(),v:"pr"},
+    {d:2,p:2,n:["Raas Garba","रास गरबा","રાસ ગરબા"],date:"2027-02-13",time:["7:30 PM onwards","शाम 7:30 बजे से","સાંજે 7:30 વાગ્યાથી"],v:"rep"},
+    {d:3,p:0,n:["Jaan Prasthan","बारात प्रस्थान","જાન પ્રસ્થાન"],date:"2027-02-14",time:["10:30 AM (Hast Melap: 12:15 PM)","सुबह 10:30 बजे (हस्त मिलाप: दोपहर 12:15)","સવારે 10:30 વાગ્યે (હસ્ત મેળાપ: બપોરે 12:15)"],v:"gcb"},
+    {d:3,p:1,n:["Hast Melap","हस्त मिलाप","હસ્ત મેળાપ"],date:"2027-02-14",time:["12:30 PM onwards","दोपहर 12:30 बजे से","બપોરે 12:30 વાગ્યાથી"],v:"gcb"}
   ]
 };
-/* ============================================ */
+function T_AM9(){return ["9:00 AM onwards","सुबह 9:00 बजे से","સવારે 9:00 વાગ્યાથી"]}
+/* events ke venue (naam [English, Hindi, Gujarati]; Maps English naam se khulta hai) */
+var VEN={
+  pr:["Patel Residence, Adajan, Surat","पटेल निवास, अडाजण, सूरत","પટેલ નિવાસ, અડાજણ, સુરત"],
+  rep:["Royal Emerald Party Plot, Vesu, Surat","रॉयल एमरल्ड पार्टी प्लॉट, वेसू, सूरत","રોયલ એમરાલ્ડ પાર્ટી પ્લોટ, વેસુ, સુરત"],
+  gcb:["Grand Courtyard Banquet, Dumas Road, Surat","ग्रैंड कोर्टयार्ड बैंक्वेट, डुमस रोड, सूरत","ગ્રાન્ડ કોર્ટયાર્ડ બેન્ક્વેટ, ડુમસ રોડ, સુરત"]
+};
+var DAY=["Day","दिन","દિવસ"], PART=[["Morning","Afternoon","Evening"],["सुबह","दोपहर","शाम"],["સવાર","બપોર","સાંજ"]];
+
+/* ╔═ UI TEXT: website ke baaki sab text [English, Hindi, Gujarati] ═╗ */
+var T={
+ ia:["With Warm Invitation","सादर आमंत्रण","સાદર આમંત્રણ"],
+ ib:["You are all invited","आप सभी को निमंत्रण है","આપ સૌને નિમંત્રણ છે"],
+ ih:["Tap the seal to open","मुहर पर टैप करके खोलें","મહોર પર ટૅપ કરીને ખોલો"],
+ h1k:["We are getting married","हम विवाह बंधन में बँध रहे हैं","અમે લગ્નગ્રંથિથી જોડાઈ રહ્યા છીએ"],
+ cue:["Scroll down","नीचे स्क्रॉल करें","નીચે સ્ક્રોલ કરો"],
+ gan:["|| Shri Ganeshaya Namah ||","॥ श्री गणेशाय नमः ॥","॥ શ્રી ગણેશાય નમઃ ॥"],
+ mp:["Mangal Parinay","मंगल परिणय","મંગલ પરિણય"],
+ lead:["Dear loved ones,","प्रिय स्वजनो,","પ્રિય સ્વજનો,"],
+ mp1:["With hearts full of joy, and by the blessings of Lord Ganesha and our elders, we are delighted to invite you to the wedding of our children.","हर्षित हृदय से, भगवान श्री गणेश और बड़ों के आशीर्वाद से, हम आपको अपने बच्चों के विवाह में पधारने का निमंत्रण देते हैं।","હર્ષભર્યા હૃદયથી, ભગવાન શ્રી ગણેશ અને વડીલોના આશીર્વાદથી, અમારા સંતાનોના લગ્નપ્રસંગે આપને પધારવા અમે હૃદયપૂર્વક નિમંત્રણ પાઠવીએ છીએ."],
+ ainv:["<b>{G}</b> and <b>{B}</b> will be united in holy matrimony on <em>{D}</em>.","<b>{G}</b> और <b>{B}</b> का शुभ विवाह <em>{D}</em> को संपन्न होगा।","<b>{G}</b> અને <b>{B}</b> ના શુભ લગ્ન <em>{D}</em> ના રોજ યોજાશે."],
+ mp3:["As they walk the seven sacred vows of the saptapadi, we humbly request you and your family to grace the occasion and bless the newlyweds.","सप्तपदी के सात पवित्र वचनों के साथ जब वे जीवन-पथ पर आगे बढ़ें, तब आप सपरिवार पधारकर नवदंपति को आशीर्वाद दें, यही हमारी विनम्र प्रार्थना है।","સપ્તપદીના સાત પવિત્ર વચનો સાથે તેઓ જીવનપથ પર આગળ વધે ત્યારે આપ સપરિવાર પધારી નવદંપતીને આશીર્વાદ આપો, એવી અમારી નમ્ર વિનંતી છે."],
+ rg:["With love &amp; regards","स्नेह एवं सादर","સ્નેહ સહ સાદર"],
+ sn:["Warm Invitation","सादर निमंत्रण","સાદર નિમંત્રણ"],
+ sn2:["Join Us in Our Family's Joy","हमारे परिवार की खुशी में शामिल हों","અમારા પરિવારના આનંદમાં સહભાગી થાઓ"],
+ var:["Var (Groom)","वर (दूल्हा)","વર (વરરાજા)"], vad:["Vadhu (Bride)","वधू (दुल्हन)","વધૂ (કન્યા)"],
+ cd1:["The Countdown Begins","उलटी गिनती शुरू","ઉલટી ગણતરી શરૂ"],
+ cd2:["Just a few days to go","बस कुछ ही दिन बाकी","બસ, થોડા જ દિવસ બાકી"],
+ cdl:[["Days","Hours","Minutes","Seconds"],["दिन","घंटे","मिनट","सेकंड"],["દિવસ","કલાક","મિનિટ","સેકન્ડ"]],
+ st1:["Our Story","हमारी कहानी","અમારી કહાણી"],
+ st2:["From the first meeting to the seven pheras","पहली मुलाकात से सात फेरों तक","પહેલી મુલાકાતથી સાત ફેરા સુધી"],
+ ev1:["Auspicious Occasions","मंगल प्रसंग","મંગલ પ્રસંગ"], ev2:["Wedding Events","शुभ कार्यक्रम","શુભ કાર્યક્રમ"],
+ dl:["Date:","दिनांक:","તારીખ:"], tl:["Time:","समय:","સમય:"], vl:["Venue:","स्थान:","સ્થળ:"],
+ mb:["📍 Google Maps Location","📍 गूगल मैप पर देखें","📍 ગૂગલ મેપ પર જુઓ"],
+ g1:["Memories","यादें","યાદો"], g2:["Gallery","गैलरी","ગેલેરી"],
+ gp1:["First Meeting","पहली मुलाकात","પહેલી મુલાકાત"], gp2:["Proposal","प्रस्ताव","પ્રસ્તાવ"], gp3:["Engagement","सगाई","સગાઈ"], gp4:["Always Together","हमेशा साथ","હંમેશાં સાથે"],
+ v1:["Location","स्थान","સ્થળ"], v2:["Venue","विवाह स्थल","લગ્ન સ્થળ"],
+ vm:["View on Google Maps 📍","गूगल मैप पर देखें 📍","ગૂગલ મેપ પર જુઓ 📍"],
+ f1:["With love &amp; blessings","स्नेह और आशीर्वाद सहित","સ્નેહ અને આશીર્વાદ સહ"], f2:["Our Family","हमारा परिवार","અમારો પરિવાર"],
+ f3:["Under the loving shade of","जिनकी स्नेहभरी छत्रछाया में","જેમની સ્નેહભરી છત્રછાયામાં"], f4:["The Young Brigade","बाल मंडली","બાળ ટોળી"],
+ t1:["From the heart","दिल से","દિલથી"], t2:["Thank You","धन्यवाद","આભાર"], t3:["Our Family","हमारा परिवार","અમારો પરિવાર"],
+ t4:["Your love, blessings and presence have doubled our joy. We are heartily grateful to you for being with us at the start of this new journey.","आपके प्रेम, आशीर्वाद और उपस्थिति से हमारी खुशियाँ दोगुनी हो गईं। इस नए सफर की शुरुआत में हमारे साथ रहने के लिए हम आपके हृदय से आभारी हैं।","આપના પ્રેમ, આશીર્વાદ અને ઉપસ્થિતિથી અમારી ખુશીઓ બમણી થઈ ગઈ. આ નવી સફરની શરૂઆતમાં અમારી સાથે રહેવા બદલ અમે આપના હૃદયપૂર્વક આભારી છીએ."]
+};
+
 /* ╔══════════════════════════════════════════════════════╗
-   ║  NEECHE KA CODE: CONFIG ka data page par bharta hai.  ║
-   ║  Aam taur par ise badalne ki zaroorat nahi.          ║
+   ║  NEECHE KA CODE: CONFIG + UI TEXT ko page par bharta  ║
+   ║  hai (bhasha badalte hi render() dobara chalta hai).  ║
+   ║  Aam taur par ise badalne ki zaroorat nahi.           ║
    ╚══════════════════════════════════════════════════════╝ */
-var $=function(i){return document.getElementById(i)};
 var target=new Date(CONFIG.date);
-document.title=CONFIG.groom+" & "+CONFIG.bride+" – Shaadi ka Nimantran";
-/* SECTION 1 & 2: ENVELOPE / HERO ka data */
-$("names").innerHTML=CONFIG.groom+" <span>&amp;</span> "+CONFIG.bride;
-$("dateText").textContent=target.toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
-$("cityText").textContent=CONFIG.city;
-/* SECTION 6: HAMARI KAHANI */
-$("story").textContent=CONFIG.story;
-/* SECTION 4: SAADAR NIMANTRAN (Var & Vadhu) */
-$("invText").textContent=CONFIG.invite;
-$("gName").textContent=CONFIG.groomFull;$("bName").textContent=CONFIG.brideFull;
-$("gFam").innerHTML=CONFIG.groomFam;$("bFam").innerHTML=CONFIG.brideFam;
-/* SECTION 3: MANGAL PARINAY */
-$("aInv").innerHTML='<b>'+CONFIG.groom+'</b> and <b>'+CONFIG.bride+'</b> will be united in holy matrimony on <em>'+target.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</em>.';
-$("aReg").innerHTML=CONFIG.regards.map(function(r){return '<div>'+r+'</div>'}).join("");
-$("aSeal").textContent=CONFIG.groom.charAt(0)+"♥"+CONFIG.bride.charAt(0);
-/* SECTION 10: OUR FAMILY */
-$("elders").innerHTML=CONFIG.family.elders.map(function(e){return '<div class="el">'+e+'</div>'}).join('<div class="amp">&amp;</div>');
-$("arches").innerHTML=CONFIG.family.cards.map(function(c){
-  return '<div class="arc"><h3>'+c.t+'</h3><div class="s">'+c.s+'</div>'+c.n.map(function(n){return '<div class="nm">'+n[0]+(n[1]?'<span class="pl">'+n[1]+'</span>':'')+'</div>'}).join("")+'</div>';
-}).join("");
-$("chips").innerHTML=CONFIG.family.kids.map(function(k){return '<span>'+k+'</span>'}).join("");
-/* SECTION 9: VENUE */
-$("venueName").textContent=CONFIG.venueName;
-$("venueAddr").textContent=CONFIG.venueAddr;
-$("mapLink").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.mapQuery);
-/* SECTION 12: FOOTER */
-$("foot").textContent=CONFIG.groom+" ♥ "+CONFIG.bride+" · #"+CONFIG.groom+"Weds"+CONFIG.bride;
-/* SECTION 7: EVENTS */
-$("events").innerHTML=CONFIG.events.map(function(e){
-  return '<div class="ev"><span class="pill">'+e.tag+'</span><h3>॥ '+e.n+' ॥</h3><dl><dt>Date:</dt><dd>'+e.date+'</dd><dt>Time:</dt><dd>'+e.time+'</dd><dt>Venue:</dt><dd>'+e.venue+'</dd></dl><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.venue)+'">📍 Google Maps Location</a></div>';
-}).join("");
+function fd(d,full){return new Date(d.length<11?d+"T12:00:00":d).toLocaleDateString(LOC[li],full?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"long",year:"numeric"})}
+function render(){
+  var G=c(CONFIG.groom),B=c(CONFIG.bride);
+  document.documentElement.lang=LANGS[li];
+  document.title=CONFIG.groom[0]+" & "+CONFIG.bride[0]+" – Wedding Invitation";
+  /* sab data-t wale text */
+  document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=T[e.getAttribute("data-t")][li]});
+  /* SECTION 1 & 2: ENVELOPE / HERO */
+  $("iNames").textContent=G+" & "+B;
+  $("iDate").textContent=fd(CONFIG.date);
+  $("seal").textContent=G.charAt(0)+"♥"+B.charAt(0);
+  $("names").innerHTML=G+" <span>&amp;</span> "+B;
+  $("dateText").textContent=fd(CONFIG.date);
+  $("cityText").textContent=c(CONFIG.city);
+  /* SECTION 3: MANGAL PARINAY */
+  $("aInv").innerHTML=T.ainv[li].replace("{G}",G).replace("{B}",B).replace("{D}",fd(CONFIG.date,1));
+  $("aReg").innerHTML=CONFIG.regards.map(function(r){return '<div>'+c(r)+'</div>'}).join("");
+  $("aSeal").textContent=G.charAt(0)+"♥"+B.charAt(0);
+  /* SECTION 4: SAADAR NIMANTRAN */
+  $("invText").textContent=c(CONFIG.invite);
+  $("gName").textContent=c(CONFIG.groomFull);$("bName").textContent=c(CONFIG.brideFull);
+  $("gFam").innerHTML=c(CONFIG.groomFam);$("bFam").innerHTML=c(CONFIG.brideFam);
+  /* SECTION 6: HAMARI KAHANI */
+  $("story").textContent=c(CONFIG.story);
+  /* SECTION 7: EVENTS */
+  $("events").innerHTML=CONFIG.events.map(function(e){var v=VEN[e.v];
+    return '<div class="ev"><span class="pill">'+DAY[li]+' '+e.d+' • '+PART[li][e.p]+'</span><h3>॥ '+c(e.n)+' ॥</h3><dl><dt>'+T.dl[li]+'</dt><dd>'+fd(e.date,1)+'</dd><dt>'+T.tl[li]+'</dt><dd>'+c(e.time)+'</dd><dt>'+T.vl[li]+'</dt><dd>'+v[li]+'</dd></dl><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v[0])+'">'+T.mb[li]+'</a></div>';
+  }).join("");
+  /* SECTION 9: VENUE */
+  $("venueName").textContent=c(CONFIG.venueName);
+  $("venueAddr").textContent=c(CONFIG.venueAddr);
+  $("mapLink").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.mapQuery);
+  /* SECTION 10: OUR FAMILY */
+  $("elders").innerHTML=CONFIG.family.elders.map(function(e){return '<div class="el">'+c(e)+'</div>'}).join('<div class="amp">&amp;</div>');
+  $("arches").innerHTML=CONFIG.family.cards.map(function(k){
+    return '<div class="arc"><h3>'+c(k.t)+'</h3><div class="s">'+c(k.s)+'</div>'+k.n.map(function(n){return '<div class="nm">'+c(n[0])+(n[1]?'<span class="pl">'+c(n[1])+'</span>':'')+'</div>'}).join("")+'</div>';
+  }).join("");
+  $("chips").innerHTML=CONFIG.family.kids.map(function(k){return '<span>'+c(k)+'</span>'}).join("");
+  /* SECTION 11: DHANYAVAAD */
+  $("tSig").innerHTML=G+' <span class="heart">♥</span> '+B;
+  $("tFrom").innerHTML=c(CONFIG.thanksFrom);
+  /* SECTION 12: FOOTER */
+  $("foot").textContent=CONFIG.groom[0]+" ♥ "+CONFIG.bride[0]+" · #"+CONFIG.groom[0]+"Weds"+CONFIG.bride[0];
+  /* bhasha button ka "on" nishaan */
+  document.querySelectorAll("#lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===LANGS[li])});
+  tick();
+}
 /* SECTION 5: COUNTDOWN timer */
 function tick(){
-  var s=Math.max(0,Math.floor((target-new Date())/1000));
-  var v=[["Din",Math.floor(s/86400)],["Ghante",Math.floor(s%86400/3600)],["Minute",Math.floor(s%3600/60)],["Second",s%60]];
+  var s=Math.max(0,Math.floor((target-new Date())/1000)),L=T.cdl[li];
+  var v=[[L[0],Math.floor(s/86400)],[L[1],Math.floor(s%86400/3600)],[L[2],Math.floor(s%3600/60)],[L[3],s%60]];
   $("count").innerHTML=v.map(function(x){return '<div><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join("");
 }
-tick();setInterval(tick,1000);
+/* BHASHA BUTTON: save + dobara render */
+var saved=null;try{saved=localStorage.getItem("wlang")}catch(e){}
+li=LANGS.indexOf(saved||CONFIG.defaultLang);if(li<0)li=2;
+document.querySelectorAll("#lang button").forEach(function(b){
+  b.addEventListener("click",function(){li=LANGS.indexOf(b.getAttribute("data-l"));try{localStorage.setItem("wlang",LANGS[li])}catch(e){}render()});
+});
+if(CONFIG.familyPhoto){$("picBox").innerHTML='<img alt="Family photo" src="'+CONFIG.familyPhoto+'">'}
+render();setInterval(tick,1000);
 /* SECTION 2: HERO - gulaab ki girti pankhudiyan */
 var hero=document.querySelector(".hero");
 for(var i=0;i<18;i++){var p=document.createElement("i");p.className="petal";
@@ -517,18 +611,12 @@ for(var i=0;i<18;i++){var p=document.createElement("i");p.className="petal";
 /* SCROLL ANIMATION: section neeche aane par dheere se dikhte hain */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("on")})},{threshold:.15});
 document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
-/* SECTION 11: DHANYAVAAD (family photo, signature, pankhudiyan) */
-$("tSig").innerHTML=CONFIG.groom+' <span class="heart">♥</span> '+CONFIG.bride;
-$("tFrom").innerHTML=CONFIG.thanksFrom;
-if(CONFIG.familyPhoto){$("picBox").innerHTML='<img alt="Family photo" src="'+CONFIG.familyPhoto+'">'}
+/* SECTION 11: DHANYAVAAD pankhudiyan */
 var th=document.querySelector(".thanks");
 for(var j=0;j<12;j++){var q=document.createElement("i");q.className="petal";
   q.style.left=Math.random()*100+"%";q.style.animationDuration=(8+Math.random()*8)+"s";
   q.style.animationDelay=(-Math.random()*10)+"s";th.appendChild(q);}
 /* SECTION 1: ENVELOPE INTRO (muhar par tap = khulna) */
-$("iNames").textContent=CONFIG.groom+" & "+CONFIG.bride;
-$("iDate").textContent=target.toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
-$("seal").textContent=CONFIG.groom.charAt(0)+"♥"+CONFIG.bride.charAt(0);
 var opened=false;
 function openInv(){
   if(opened)return;opened=true;
